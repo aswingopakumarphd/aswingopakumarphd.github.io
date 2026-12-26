@@ -4,12 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aswin Gopakumar - Mathematical Ecologist</title>
+    <meta name="description" content="Aswin Gopakumar works on mathematical modelling in evolutionary ecology at Umeå University, Sweden: research, publications, talks and contact.">
+    <link rel="canonical" href="https://aswingopakumarphd.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Aswin Gopakumar - Mathematical Ecologist">
+    <meta property="og:description" content="Aswin Gopakumar works on mathematical modelling in evolutionary ecology at Umeå University, Sweden: research, publications, talks and contact.">
+    <meta property="og:url" content="https://aswingopakumarphd.github.io/">
+    <meta property="og:image" content="https://aswingopakumarphd.github.io/images/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a3a2e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23d4a574' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #1a3a2e;
             --secondary: #4a7c59;
             --accent: #d4a574;
+            --accent-text: #8a5a24;
             --bg-light: #f8f6f1;
             --bg-dark: #0f1e19;
             --text-dark: #1a1a1a;
@@ -20,6 +32,11 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
         }
 
         body {
@@ -157,8 +174,16 @@
             }
         }
 
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
         /* Hero Section */
         .hero {
+            max-width: 1200px;
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -199,9 +224,11 @@
             font-weight: 300;
             margin-bottom: 2rem;
             font-style: italic;
+            text-wrap: balance;
         }
 
         .hero .description {
+            text-wrap: balance;
             font-size: clamp(1rem, 2vw, 1.3rem);
             color: var(--text-dark);
             max-width: 700px;
@@ -226,8 +253,8 @@
 
         /* Section Styling */
         section {
-            padding: 6rem 2rem;
-            max-width: 1200px;
+            padding: 5rem 2rem;
+            max-width: 928px;
             margin: 0 auto;
         }
 
@@ -253,7 +280,6 @@
         /* About Sections */
         .about-content {
             max-width: 800px;
-            margin: 0 auto;
         }
 
         .about-content p {
@@ -332,21 +358,56 @@
         .pub-meta {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.9rem;
-            color: var(--accent);
+            color: var(--accent-text);
             font-weight: 600;
         }
 
-        /* Talks Section (placeholder for future) */
-        .talks-container {
-            background: white;
-            padding: 3rem;
-            border-radius: 8px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            text-align: center;
+        .pub-links {
+            position: relative;
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
         }
 
-        .talks-container p {
-            font-size: 1.2rem;
+        .pub-links a,
+        .more-link a {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-underline-offset: 4px;
+        }
+
+        .pub-links a:hover,
+        .more-link a:hover {
+            color: var(--primary);
+        }
+
+        .more-link {
+            margin-top: 2rem;
+        }
+
+        /* Talks Section */
+        .talk {
+            display: grid;
+            grid-template-columns: 9rem 1fr;
+            gap: 0.25rem 2rem;
+            padding: 1.75rem 0;
+            border-top: 1px solid rgba(26, 58, 46, 0.15);
+        }
+
+        .talk .pub-meta {
+            padding-top: 0.4rem;
+        }
+
+        .talk h3 {
+            font-size: 1.4rem;
+            line-height: 1.4;
+            color: var(--primary);
+        }
+
+        .talk .talk-event {
+            font-size: 1.15rem;
             color: var(--secondary);
             font-style: italic;
         }
@@ -355,8 +416,9 @@
         .contact-section {
             background: var(--bg-dark);
             color: var(--text-light);
-            padding: 6rem 2rem;
-            margin-top: 6rem;
+            max-width: none;
+            padding: 5rem 2rem 2.5rem;
+            margin-top: 4rem;
             text-align: center;
         }
 
@@ -365,7 +427,8 @@
         }
 
         .contact-section .section-header::after {
-            background: linear-gradient(90deg, var(--accent), transparent);
+            left: 20%;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
         }
 
         .contact-info {
@@ -381,6 +444,12 @@
 
         .contact-info a:hover {
             color: var(--text-light);
+        }
+
+        .site-footer {
+            margin-top: 4rem;
+            font-size: 1rem;
+            opacity: 0.7;
         }
 
         /* Animations */
@@ -423,6 +492,10 @@
                 padding: 2rem;
             }
 
+            .talk {
+                grid-template-columns: 1fr;
+            }
+
             .hero {
                 min-height: 90vh;
             }
@@ -431,18 +504,31 @@
                 text-align: center;
             }
         }
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 <body>
     <!-- Navigation -->
     <nav>
-        <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
         <ul id="nav-menu">
-            <li><a href="#research">Research</a></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#research">Research</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#talks">Talks</a></li>
             <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
@@ -451,39 +537,41 @@
         const menuToggle = document.querySelector('.menu-toggle');
         const navMenu = document.getElementById('nav-menu');
         
+        function setMenu(open) {
+            navMenu.classList.toggle('active', open);
+            menuToggle.textContent = open ? '✕' : '☰';
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+
         menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            menuToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+            setMenu(!navMenu.classList.contains('active'));
         });
 
         // Close menu when clicking on a link
         navMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-                menuToggle.textContent = '☰';
-            });
+            link.addEventListener('click', () => setMenu(false));
         });
 
-        // Close menu when clicking outside
+        // Close menu when clicking outside or pressing Escape
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('nav')) {
-                navMenu.classList.remove('active');
-                menuToggle.textContent = '☰';
-            }
+            if (!e.target.closest('nav')) setMenu(false);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setMenu(false);
         });
     </script>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <img src="IMG_4806-EDIT.jpg" alt="Aswin Gopakumar" class="profile-image">
+            <img src="images/profile.jpg" alt="Aswin Gopakumar" class="profile-image" width="600" height="600">
             <h1>Aswin Gopakumar</h1>
-            <p class="subtitle">Mathematical Modelling & Analysis · Eco-evolutionary Mechanisms · Adaptive Dynamics</p>
+            <p class="subtitle">Mathematical Modelling & Analysis · Eco&#8209;evolutionary Mechanisms · Adaptive Dynamics</p>
             <p class="description">
                 Disentangling complex relationships in natural ecosystems through mathematical modelling.
             </p>
         </div>
-        <div class="scroll-indicator"></div>
+        <div class="scroll-indicator" aria-hidden="true"></div>
     </section>
 
     <!-- About Me Section -->
@@ -494,7 +582,10 @@
                 Hi, I'm Aswin, a doctoral student at the Department of Mathematics and Mathematical Statistics and Icelab at Umeå University. My work sits at the intersection of mathematics and evolutionary ecology. If you're curious about the details, you can read more below.
             </p>
             <p>
-            I hail from a small town in Kerala, a beautiful state in the Western Ghats of India. I had an interest in mathematics from a very young age and would routinely venture into the realm of unknown concepts out of curiosity. This curiosity led me to pursue an integrated Bachelor's and Master's degree in Mathematics, with a minor in Chemistry, from the Indian Institute of Science Education and Research (IISER), Thiruvananthapuram. At IISER, I got to experience what it means to be a researcher and decided to apply for doctoral studies both within and outside India. My background in mathematics, combined with a new-found interest in ecology, led me to pursue a PhD in computational science and engineering, focused on mathematical modelling in evolutionary ecology, at Umeå University. I'm currently in my fifth year, expecting to finish around December 2026.    
+                I hail from a small town in Kerala, a beautiful state in the Western Ghats of India. I had an interest in mathematics from a very young age and would routinely venture into the realm of unknown concepts out of curiosity.
+            </p>
+            <p>
+                This curiosity led me to pursue an integrated Bachelor's and Master's degree in Mathematics, with a minor in Chemistry, from the Indian Institute of Science Education and Research (IISER), Thiruvananthapuram. At IISER, I got to experience what it means to be a researcher and decided to apply for doctoral studies both within and outside India. My background in mathematics, combined with a newfound interest in ecology, led me to pursue a PhD in computational science and engineering, focused on mathematical modelling in evolutionary ecology, at Umeå University. I'm currently in my fifth year, expecting to finish around December 2026.
             </p>
             <p>
                 Outside of research, I split my time between solitary pursuits and social ones. On my own, I enjoy reading, photography, hiking, and the occasional solo gym session as there's something meditative about all four. But I'm equally happy in company: cooking for friends, hosting calm get-togethers, game nights, playing sports, or working out with a small group of 1–3 people. Photography is one of those activities I enjoy either way; sometimes I'm out alone chasing light, other times I'm photographing people. If I had to pick, I'd say cooking is where solo and social life meet best for me: I enjoy it just as much by myself as I do with others.
@@ -507,10 +598,14 @@
         <h2 class="section-header">About My Research</h2>
         <div class="about-content">
             <p>
-                My research looks at how ecological and evolutionary processes shape the link between biodiversity and ecosystem functions, using mathematical models and analysis. 
+                My research looks at how ecological and evolutionary processes shape the link between biodiversity and ecosystem functions, using mathematical models and analysis.
                 I work where dynamical systems theory, ecology, and evolutionary biology meet, building mathematical tools to find out how environmental and other outside factors influence ecosystems.
-                I am particularly interested in how populations change over time as they face environmental pressures and interact with other species. I also study how these evolutionary changes can affect ecological systems in return. 
-                To explore this two-way relationship between ecology and evolution, I use methods from nonlinear dynamics, statistical mechanics, and differential equations. 
+            </p>
+            <p>
+                I am particularly interested in how populations change over time as they face environmental pressures and interact with other species. I also study how these evolutionary changes can affect ecological systems in return.
+                To explore this two-way relationship between ecology and evolution, I use methods from nonlinear dynamics, statistical mechanics, and differential equations.
+            </p>
+            <p>
                 My goal is to create solid mathematical foundations for understanding things like adaptive diversification, evolutionary branching, and how complex ecological patterns can come from simple evolutionary rules.
             </p>
         </div>
@@ -526,7 +621,11 @@
                 <h3 class="pub-title">Simultaneous action of finitely many interval maps: some dynamical and statistical properties</h3>
                 <p class="pub-authors">Aswin Gopakumar, Kirthana Rajasekar, Shrihari Sridharan</p>
                 <p class="pub-venue">Real Analysis Exchange</p>
-                <p class="pub-meta">2024 · Vol. 49(1) · Pages 13-66</p>
+                <p class="pub-meta">2024 · Vol. 49(1) · Pages 13–66</p>
+                <p class="pub-links">
+                    <a href="https://doi.org/10.14321/realanalexch.49.1.1644840576">Journal article</a>
+                    <a href="https://arxiv.org/abs/2005.11154">Free preprint on arXiv</a>
+                </p>
             </article>
 
             <!-- Publication 2 -->
@@ -534,23 +633,42 @@
                 <h3 class="pub-title">Encapsulation of He clusters into carbon nanotubes: A modeling strategy based on continuum approximation and particle swarm optimization</h3>
                 <p class="pub-authors">Owais Cheriyacheruvakkara, Aswin Gopakumar, Swathi Rotti Srinivasamurthy</p>
                 <p class="pub-venue">Journal of the Indian Chemical Society</p>
-                <p class="pub-meta">2019 · Vol. 96(7) · Pages 1019-1028</p>
+                <p class="pub-meta">2019 · Vol. 96(7) · Pages 1019–1028</p>
+                <p class="pub-links">
+                    <a href="https://zenodo.org/records/5644856">Open record on Zenodo</a>
+                </p>
             </article>
         </div>
     </section>
 
     <!-- Talks Section -->
     <section id="talks">
-        <h2 class="section-header">Talks & Presentations</h2>
-        <div class="talks-container">
-            <p>Coming soon...</p>
-        </div>
+        <h2 class="section-header">Talks &amp; Presentations</h2>
+        <article class="talk">
+            <p class="pub-meta">January 2026</p>
+            <div>
+                <h3>Impact of habitat heterogeneity on biodiversity and ecosystem functioning in evolved communities of spatially structured resource competitors</h3>
+                <p class="talk-event">The Arctic Meeting for Adaptive Mechanisms in Biological Systems, Abisko, Sweden</p>
+            </div>
+        </article>
+        <article class="talk">
+            <p class="pub-meta">May 2025</p>
+            <div>
+                <h3>Biodiversity and ecosystem functioning relationships in evolved communities of spatially structured resource competitors</h3>
+                <p class="talk-event">Young Modellers in Ecology (YoMos), Ilmenau, Germany</p>
+            </div>
+        </article>
+        <p class="more-link"><a href="gallery.html">See photos from these meetings</a></p>
     </section>
 
     <!-- Contact Section -->
-    <section class="contact-section">
+    <section id="contact" class="contact-section">
         <h2 class="section-header">Get in Touch</h2>
         <div class="contact-info">
-            <p>E-mail: aswin.gopakumar@umu.se
+            <p><a href="mailto:aswin.gopakumar@umu.se">aswin.gopakumar@umu.se</a></p>
             <p>Icelab, Naturvetarhuset, Umeå University, Sweden</p>
-            <p><a href="/cdn-cgi/l/email-protection#137260647a7d3d747c637278667e726153667e663d6076"><span class="__cf_email__" data-
+        </div>
+        <p class="site-footer">Aswin Gopakumar</p>
+    </section>
+</body>
+</html>

@@ -4,12 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery - Aswin Gopakumar</title>
+    <meta name="description" content="Photos from conferences, workshops and research schools attended by Aswin Gopakumar.">
+    <link rel="canonical" href="https://aswingopakumarphd.github.io/gallery.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Gallery - Aswin Gopakumar">
+    <meta property="og:description" content="Photos from conferences, workshops and research schools attended by Aswin Gopakumar.">
+    <meta property="og:url" content="https://aswingopakumarphd.github.io/gallery.html">
+    <meta property="og:image" content="https://aswingopakumarphd.github.io/images/abisko-2026-small.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a3a2e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23d4a574' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #1a3a2e;
             --secondary: #4a7c59;
             --accent: #d4a574;
+            --accent-text: #8a5a24;
             --bg-light: #f8f6f1;
             --bg-dark: #0f1e19;
             --text-dark: #1a1a1a;
@@ -73,6 +85,12 @@
             font-size: 1.3rem;
         }
 
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
         /* Header */
         .page-header {
             text-align: center;
@@ -104,7 +122,7 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 2rem;
             margin-top: 2rem;
         }
@@ -125,7 +143,8 @@
 
         .gallery-item img {
             width: 100%;
-            height: 300px;
+            height: auto;
+            aspect-ratio: 3 / 2;
             object-fit: cover;
             display: block;
             transition: transform 0.4s;
@@ -153,37 +172,21 @@
             line-height: 1.6;
         }
 
+        .gallery-item a {
+            display: block;
+            overflow: hidden;
+        }
+
+        .gallery-item a:focus-visible {
+            outline-offset: -3px;
+        }
+
         .gallery-caption .date {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.9rem;
-            color: var(--accent);
+            color: var(--accent-text);
             margin-top: 0.5rem;
             font-weight: 600;
-        }
-
-        /* Placeholder for empty gallery */
-        .empty-gallery {
-            text-align: center;
-            padding: 6rem 2rem;
-        }
-
-        .empty-gallery-icon {
-            font-size: 5rem;
-            color: var(--secondary);
-            opacity: 0.3;
-            margin-bottom: 1rem;
-        }
-
-        .empty-gallery h2 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .empty-gallery p {
-            font-size: 1.2rem;
-            color: var(--secondary);
-            font-style: italic;
         }
 
         /* Responsive */
@@ -201,6 +204,14 @@
                 padding: 3rem 1.5rem 1.5rem;
             }
         }
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -212,17 +223,17 @@
     <!-- Page Header -->
     <header class="page-header">
         <h1>Gallery</h1>
-        <p>Conferences, Events & Moments from the Field</p>
+        <p>Conferences, Events &amp; Moments from the Field</p>
     </header>
 
     <!-- Gallery Container -->
-    
-    <div class="gallery-container">
-    
-        <!-- Gallery Grid (uncomment and duplicate this structure for each photo) -->
+    <main class="gallery-container">
+        <!-- To add a photo, copy one <article> block. Photos open full size when clicked. -->
         <div class="gallery-grid">
             <article class="gallery-item">
-                <img src="2_GroupPhoto.jpg" alt="A group photo from the Arctic Meeting for Adaptive Mechanisms in Biological Systems">
+                <a href="images/abisko-2026.jpg" aria-label="Open full photo: A group photo from the Arctic Meeting for Adaptive Mechanisms in Biological Systems">
+                    <img src="images/abisko-2026-small.jpg" alt="A group photo from the Arctic Meeting for Adaptive Mechanisms in Biological Systems" width="1000" height="667">
+                </a>
                 <div class="gallery-caption">
                     <h3>The Arctic Meeting for Adaptive Mechanisms in Biological Systems</h3>
                     <p>The Arctic Meeting for Adaptive Mechanisms in Biological Systems brought together researchers from various fields of mathematical biology under the northern lights in Abisko. I presented my work on the impact of habitat heterogeneity on biodiversity and ecosystem functioning in evolved communities of spatially structured resource competitors.</p>
@@ -231,33 +242,38 @@
             </article>
             
             <article class="gallery-item">
-                <img src="Yomos 2025.jpg" alt="A group photo from the Young Modellers in Ecology workshop">
+                <a href="images/yomos-2025.jpg" aria-label="Open full photo: A group photo from the Young Modellers in Ecology workshop">
+                    <img src="images/yomos-2025.jpg" alt="A group photo from the Young Modellers in Ecology workshop" width="1000" height="385" loading="lazy">
+                </a>
                 <div class="gallery-caption">
                     <h3>Young Modellers in Ecology (YoMos)</h3>
-                    <p>Young Modellers in Ecology promotes connections between bachelors, masters and doctoral students, enthusiastic about modelling in ecology by bringing them together for a workshop in Ilmenau. I presented my work on biodiveristy and ecosystem functioning relationships in evolved communities of spatially structured resource competitors and how different factors influence either/both properties of the ecosystem. </p>
+                    <p>Young Modellers in Ecology promotes connections between bachelor's, master's and doctoral students enthusiastic about modelling in ecology, bringing them together for a workshop in Ilmenau. I presented my work on biodiversity and ecosystem functioning relationships in evolved communities of spatially structured resource competitors and how different factors influence one or both of these properties.</p>
                     <div class="date">May 2025</div>
                 </div>
             </article>
 
-             <article class="gallery-item">
-                <img src="EEE Marseille 2023 (2).jpg" alt="Marseille landscape">
+            <article class="gallery-item">
+                <a href="images/marseille-2023-coast.jpg" aria-label="Open full photo: Marseille landscape">
+                    <img src="images/marseille-2023-coast-small.jpg" alt="Marseille landscape" width="1000" height="1332" loading="lazy">
+                </a>
                 <div class="gallery-caption">
                     <h3>Ecology, Epidemiology and Evolution</h3>
-                    <p>Research school in Ecology, Epidemiology and Evolution at CIRM, Marseille, France. </p>
+                    <p>Research school in Ecology, Epidemiology and Evolution at CIRM, Marseille, France.</p>
                     <div class="date">October 2023</div>
                 </div>
             </article>
 
-             <article class="gallery-item">
-                <img src="ICMS 2023.jpg" alt="A group photo from the Modelling diffusive systems workshop">
+            <article class="gallery-item">
+                <a href="images/icms-2023.jpg" aria-label="Open full photo: A group photo from the Modelling diffusive systems workshop">
+                    <img src="images/icms-2023-small.jpg" alt="A group photo from the Modelling diffusive systems workshop" width="1000" height="1293" loading="lazy" style="object-position: 50% 35%">
+                </a>
                 <div class="gallery-caption">
                     <h3>Modelling Diffusive Systems</h3>
-                    <p>Workshop in modelling diffusive systems at University of Edinburgh, Edinburgh, UK.</p>
+                    <p>Workshop on modelling diffusive systems at the University of Edinburgh, UK.</p>
                     <div class="date">September 2023</div>
                 </div>
             </article>
         </div>
-    </div>
-
+    </main>
 </body>
 </html>

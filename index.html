@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aswin Gopakumar - Mathematical Ecologist</title>
-    <meta name="description" content="Aswin Gopakumar works on mathematical modelling in evolutionary ecology at Umeå University, Sweden: research, publications, talks and contact.">
+    <meta name="description" content="Aswin Gopakumar works on mathematical modelling in evolutionary ecology at Umeå University, Sweden: research, publications and contact.">
     <link rel="canonical" href="https://aswingopakumarphd.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Aswin Gopakumar - Mathematical Ecologist">
-    <meta property="og:description" content="Aswin Gopakumar works on mathematical modelling in evolutionary ecology at Umeå University, Sweden: research, publications, talks and contact.">
+    <meta property="og:description" content="Aswin Gopakumar works on mathematical modelling in evolutionary ecology at Umeå University, Sweden: research, publications and contact.">
     <meta property="og:url" content="https://aswingopakumarphd.github.io/">
     <meta property="og:image" content="https://aswingopakumarphd.github.io/images/share.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -180,12 +180,7 @@
             background: var(--accent);
         }
 
-        .dark {
-            background: var(--primary);
-            color: var(--text-light);
-        }
-
-        /* Publications and talks */
+        /* Publications */
         .entries {
             margin-top: 3.5rem;
         }
@@ -206,16 +201,7 @@
             letter-spacing: -0.02em;
         }
 
-        .entry .when small {
-            display: block;
-            font-size: 1.2rem;
-            font-weight: 600;
-            letter-spacing: 0;
-            margin-bottom: 0.35rem;
-        }
-
-        .entry h3,
-        .entry h4 {
+        .entry h3 {
             font-size: clamp(1.5rem, 2.6vw, 2.1rem);
             font-weight: 700;
             line-height: 1.2;
@@ -232,10 +218,6 @@
             gap: 0.5rem 1.75rem;
         }
 
-        .links.more {
-            margin-top: 2.5rem;
-        }
-
         .links a,
         .contact-info a {
             color: inherit;
@@ -247,39 +229,6 @@
         .links a:hover,
         .contact-info a:hover {
             text-decoration-thickness: 4px;
-        }
-
-        .dark .when {
-            color: var(--accent);
-        }
-
-        .sub-header {
-            margin-top: 4rem;
-            font-size: clamp(1.9rem, 3.4vw, 2.6rem);
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -0.015em;
-        }
-
-        .sub-header + .entries {
-            margin-top: 1.5rem;
-        }
-
-        .facts {
-            list-style: none;
-            margin-top: 1.5rem;
-        }
-
-        .facts li {
-            display: grid;
-            grid-template-columns: 11rem 1fr;
-            gap: 0 2rem;
-            padding: 0.7rem 0;
-            border-top: 1px solid currentColor;
-        }
-
-        .facts span {
-            font-weight: 700;
         }
 
         /* Contact Section */
@@ -298,7 +247,7 @@
         }
 
         /* Phones */
-        @media (max-width: 940px) {
+        @media (max-width: 860px) {
             body {
                 font-size: 1.2rem;
             }
@@ -343,19 +292,12 @@
             }
 
             .split,
-            .entry,
-            .facts li {
+            .entry {
                 grid-template-columns: 1fr;
             }
 
             .prose p:first-child {
                 font-size: 1.45rem;
-            }
-
-            .entry .when small {
-                display: inline;
-                font-size: inherit;
-                font-weight: inherit;
             }
         }
 
@@ -375,8 +317,7 @@
             <li><a href="#about">About</a></li>
             <li><a href="#research">Research</a></li>
             <li><a href="#publications">Publications</a></li>
-            <li><a href="#talks">Talks</a></li>
-            <li><a href="#background">Background</a></li>
+            <li><a href="talks.html">Talks</a></li>
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -518,106 +459,6 @@
             <p class="links">
                 <a href="https://scholar.google.com/citations?user=WAGvfLEAAAAJ&amp;hl=en">All publications on Google Scholar</a>
             </p>
-        </section>
-
-        <!-- Talks Section: copy one <article> block to add a talk -->
-        <section id="talks" class="band dark">
-            <h2 class="section-header">Talks &amp; Presentations</h2>
-            <div class="entries">
-                <article class="entry">
-                    <p class="when"><small>January </small>2026</p>
-                    <div>
-                        <h3>Impact of habitat heterogeneity on biodiversity and ecosystem functioning in evolved communities of spatially structured resource competitors</h3>
-                        <p>Presentation at The Arctic Meeting for Adaptive Mechanisms in Biological Systems, Abisko, Sweden</p>
-                    </div>
-                </article>
-                <article class="entry">
-                    <p class="when"><small>October </small>2025</p>
-                    <div>
-                        <h3>Evolution through the lens of mathematics</h3>
-                        <p>Invited talk at IISER Thiruvananthapuram, Kerala, India</p>
-                    </div>
-                </article>
-                <article class="entry">
-                    <p class="when"><small>May </small>2025</p>
-                    <div>
-                        <h3>Biodiversity and ecosystem functioning relationships in evolved communities of spatially structured resource competitors</h3>
-                        <p>Presentation at Young Modellers in Ecology (YoMos), Ilmenau, Germany</p>
-                    </div>
-                </article>
-                <article class="entry">
-                    <p class="when"><small>September </small>2023</p>
-                    <div>
-                        <h3>Linking biodiversity and ecosystem functions in evolved communities on landscapes: a reaction diffusion approach</h3>
-                        <p>Poster at Modelling Diffusive Systems, University of Edinburgh, United Kingdom</p>
-                    </div>
-                </article>
-                <article class="entry">
-                    <p class="when"><small>December </small>2021</p>
-                    <div>
-                        <h3>What is the factorial of half?</h3>
-                        <p>Invited talk at Sree Krishna College, Kerala, India</p>
-                    </div>
-                </article>
-            </div>
-            <h3 class="sub-header">Schools and Workshops Attended</h3>
-            <ul class="facts">
-                <li><span>October 2023</span> Ecology, Epidemiology and Evolution, CIRM, Marseille, France</li>
-                <li><span>January 2023</span> Evolution in Sweden, Uppsala, Sweden</li>
-                <li><span>December 2018</span> International Workshop and Conference on Topology and Applications, Rajagiri School of Engineering and Technology, Kerala, India</li>
-                <li><span>May–June 2018</span> Training Programmes in Mathematics, National Institute of Science Education and Research (NISER), Odisha, India</li>
-            </ul>
-            <p class="links more">
-                <a href="gallery.html">See photos from the meetings</a>
-            </p>
-        </section>
-
-        <!-- Background Section -->
-        <section id="background" class="band">
-            <h2 class="section-header">Background</h2>
-            <h3 class="sub-header">Education</h3>
-            <div class="entries">
-                <article class="entry">
-                    <p class="when">2022–2026</p>
-                    <div>
-                        <h4>PhD in Computational Science and Engineering</h4>
-                        <p>Umeå University, Sweden</p>
-                        <p>Supervisor: Åke Brännström</p>
-                    </div>
-                </article>
-                <article class="entry">
-                    <p class="when">2015–2020</p>
-                    <div>
-                        <h4>Integrated BS-MS in Mathematics</h4>
-                        <p>Indian Institute of Science Education and Research (IISER), Thiruvananthapuram, India</p>
-                        <p>Thesis: Statistical properties of simultaneous dynamics</p>
-                        <p>Supervisor: Shrihari Sridharan</p>
-                    </div>
-                </article>
-            </div>
-            <h3 class="sub-header">Teaching and Supervision</h3>
-            <ul class="facts">
-                <li><span>2024, 2025</span> Teaching assistant (programming), Ecological Dynamics</li>
-                <li><span>February–June 2026</span> Supervision of a master's project on the eco-evolutionary dynamics of a nutrient stoichiometry model with adaptive foraging</li>
-            </ul>
-            <h3 class="sub-header">Honours and Awards</h3>
-            <ul class="facts">
-                <li><span>2020</span> Gold Medal for the highest CGPA in the School of Mathematics, IISER Thiruvananthapuram</li>
-                <li><span>2020</span> Certificate of Distinction, IISER Thiruvananthapuram</li>
-                <li><span>2015</span> INSPIRE Scholarship</li>
-            </ul>
-            <h3 class="sub-header">Service and Outreach</h3>
-            <ul class="facts">
-                <li><span>2023–2024</span> Founding member, PhD Student Council, Umeå University</li>
-                <li><span>2023</span> Hiring committee for a PhD position, Department of Mathematics and Mathematical Statistics, Umeå University</li>
-                <li><span>2022, 2024</span> Internal hiring committee for the Kempe Multidisciplinary Postdoctoral Position, Icelab, Umeå University</li>
-                <li><span>2018</span> Educator, Scientific Outreach Programme, IISER Thiruvananthapuram</li>
-            </ul>
-            <h3 class="sub-header">Skills</h3>
-            <ul class="facts">
-                <li><span>Programming</span> MATLAB, Julia, Python, R, Mathematica and C</li>
-                <li><span>Languages</span> English, Malayalam and Hindi</li>
-            </ul>
         </section>
     </main>
 

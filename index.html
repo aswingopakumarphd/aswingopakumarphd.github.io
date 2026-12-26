@@ -15,17 +15,15 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a3a2e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23d4a574' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #1a3a2e;
-            --secondary: #4a7c59;
-            --accent: #d4a574;
-            --accent-text: #8a5a24;
+            --primary: #0c2a1f;
+            --secondary: #1f6b47;
+            --accent: #ffb454;
             --bg-light: #f8f6f1;
-            --bg-dark: #0f1e19;
-            --text-dark: #1a1a1a;
-            --text-light: #e8e6e1;
+            --text-light: #f8f6f1;
+            --edge: max(1.5rem, calc((100vw - 1160px) / 2));
         }
 
         * {
@@ -36,484 +34,299 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 80px;
+            scroll-padding-top: 64px;
         }
 
         body {
             font-family: 'Crimson Pro', serif;
             background: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.7;
+            color: var(--primary);
+            font-size: 1.3rem;
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* Organic background pattern */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(74, 124, 89, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(212, 165, 116, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, rgba(26, 58, 46, 0.03) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: -1;
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 4px;
         }
 
         /* Navigation */
         nav {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(248, 246, 241, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1.5rem 2rem;
+            inset: 0 0 auto;
             z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            min-height: 64px;
+            padding: 0 var(--edge);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--primary);
+            color: var(--text-light);
+        }
+
+        nav a {
+            color: inherit;
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--accent);
         }
 
         nav ul {
             list-style: none;
             display: flex;
-            justify-content: center;
-            gap: 3rem;
-            max-width: 1200px;
-            margin: 0 auto;
+            gap: 2.25rem;
         }
 
-        nav a {
-            color: var(--primary);
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 600;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: width 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--secondary);
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        /* Mobile menu toggle */
         .menu-toggle {
             display: none;
             background: none;
             border: none;
+            color: inherit;
             font-size: 1.8rem;
-            color: var(--primary);
-            cursor: pointer;
+            line-height: 1;
             padding: 0.5rem;
+            cursor: pointer;
         }
 
-        body {
-            padding-top: 80px;
+        /* Hero Section */
+        .hero {
+            padding-top: 64px;
+            background: var(--primary);
+            color: var(--text-light);
+            overflow: hidden;
         }
 
-        /* Mobile Navigation */
+        .hero-content {
+            padding: 4rem var(--edge) 0;
+            display: grid;
+            grid-template-columns: 1fr minmax(220px, 340px);
+            gap: 3rem;
+            align-items: end;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.9rem, 11.5vw, 9.5rem);
+            font-weight: 800;
+            line-height: 0.88;
+            letter-spacing: -0.03em;
+        }
+
+        .hero .subtitle {
+            margin-top: 2rem;
+            font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+            line-height: 1.35;
+            max-width: 32ch;
+            text-wrap: balance;
+        }
+
+        .profile-image {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .branching {
+            margin-top: 2.5rem;
+        }
+
+        .branching img {
+            display: block;
+            width: 100%;
+            height: clamp(200px, 36vw, 560px);
+            object-fit: fill;
+        }
+
+        .branching figcaption {
+            padding: 1rem var(--edge) 1.5rem;
+            font-size: 1.05rem;
+            opacity: 0.85;
+        }
+
+        /* Sections */
+        .band {
+            padding: clamp(4rem, 9vw, 7.5rem) var(--edge);
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: 2rem 4rem;
+            align-items: start;
+        }
+
+        .section-header {
+            font-size: clamp(3rem, 7vw, 5.75rem);
+            font-weight: 800;
+            line-height: 0.95;
+            letter-spacing: -0.025em;
+        }
+
+        .prose p + p {
+            margin-top: 1.4rem;
+        }
+
+        .prose p:first-child {
+            font-size: 1.65rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .amber {
+            background: var(--accent);
+        }
+
+        .dark {
+            background: var(--primary);
+            color: var(--text-light);
+        }
+
+        /* Publications and talks */
+        .entries {
+            margin-top: 3.5rem;
+        }
+
+        .entry {
+            display: grid;
+            grid-template-columns: 11rem 1fr;
+            gap: 0.5rem 2rem;
+            padding: 2.25rem 0;
+            border-top: 3px solid currentColor;
+        }
+
+        .entry .when {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .entry .when small {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0;
+            margin-bottom: 0.35rem;
+        }
+
+        .entry h3 {
+            font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 34ch;
+        }
+
+        .entry p {
+            margin-top: 0.6rem;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.75rem;
+        }
+
+        .links a,
+        .contact-info a {
+            color: inherit;
+            font-weight: 700;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 5px;
+        }
+
+        .links a:hover,
+        .contact-info a:hover {
+            text-decoration-thickness: 4px;
+        }
+
+        .dark .when {
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact-info {
+            margin-top: 2.5rem;
+        }
+
+        .contact-info .email {
+            font-size: clamp(1.55rem, 5.4vw, 4.4rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .contact-info p {
+            margin-top: 1.5rem;
+        }
+
+        /* Phones */
         @media (max-width: 768px) {
-            nav {
-                padding: 1rem 1.5rem;
+            body {
+                font-size: 1.2rem;
             }
 
             .menu-toggle {
                 display: block;
-                position: absolute;
-                right: 1.5rem;
-                top: 1rem;
-                z-index: 1001;
             }
 
             nav ul {
                 display: none;
+                position: absolute;
+                inset: 64px 0 auto;
                 flex-direction: column;
-                gap: 1rem;
-                width: 100%;
-                padding: 1rem 0;
-                background: rgba(248, 246, 241, 0.95);
-                backdrop-filter: blur(10px);
-                margin-top: 3rem;
-                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+                gap: 0;
+                padding: 0.5rem 1.5rem 1.5rem;
+                background: var(--primary);
             }
 
             nav ul.active {
                 display: flex;
             }
 
-            nav ul li {
-                text-align: center;
-                width: 100%;
-            }
-
-            nav a {
-                font-size: 1.2rem;
+            nav ul a {
                 display: block;
-                padding: 0.5rem;
+                padding: 0.4rem 0;
+                font-size: 1.9rem;
+                font-weight: 700;
             }
 
-            body {
-                padding-top: 60px;
-            }
-        }
-
-
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 4px;
-        }
-
-        /* Hero Section */
-        .hero {
-            max-width: 1200px;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 1000px;
-            text-align: center;
-            animation: fadeInUp 1.2s ease-out;
-        }
-
-        .profile-image {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin: 0 auto 2rem;
-            border: 4px solid var(--accent);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-            animation: fadeIn 1.5s ease-out;
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-        }
-
-        .hero .subtitle {
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-            color: var(--secondary);
-            font-weight: 300;
-            margin-bottom: 2rem;
-            font-style: italic;
-            text-wrap: balance;
-        }
-
-        .hero .description {
-            text-wrap: balance;
-            font-size: clamp(1rem, 2vw, 1.3rem);
-            color: var(--text-dark);
-            max-width: 700px;
-            margin: 0 auto 3rem;
-            opacity: 0.85;
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 3rem;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-            opacity: 0.6;
-        }
-
-        .scroll-indicator::before {
-            content: '↓';
-            font-size: 2rem;
-            color: var(--secondary);
-        }
-
-        /* Section Styling */
-        section {
-            padding: 5rem 2rem;
-            max-width: 928px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 3rem;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-header::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 60%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent), transparent);
-        }
-
-        /* About Sections */
-        .about-content {
-            max-width: 800px;
-        }
-
-        .about-content p {
-            font-size: 1.2rem;
-            line-height: 1.9;
-            margin-bottom: 1.5rem;
-            color: var(--text-dark);
-            opacity: 0.9;
-        }
-
-        .about-content p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Publications */
-        .publications-grid {
-            display: grid;
-            gap: 3rem;
-            margin-top: 2rem;
-        }
-
-        .publication-card {
-            background: white;
-            border-left: 4px solid var(--accent);
-            padding: 2.5rem;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .publication-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, transparent 0%, rgba(74, 124, 89, 0.03) 100%);
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
-
-        .publication-card:hover {
-            transform: translateX(10px);
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
-        }
-
-        .publication-card:hover::before {
-            opacity: 1;
-        }
-
-        .pub-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            line-height: 1.4;
-        }
-
-        .pub-authors {
-            font-size: 1.1rem;
-            color: var(--secondary);
-            margin-bottom: 0.8rem;
-            font-style: italic;
-        }
-
-        .pub-venue {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.95rem;
-            color: var(--text-dark);
-            opacity: 0.7;
-            margin-bottom: 0.5rem;
-        }
-
-        .pub-meta {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-            color: var(--accent-text);
-            font-weight: 600;
-        }
-
-        .pub-links {
-            position: relative;
-            margin-top: 1rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem 1.5rem;
-        }
-
-        .pub-links a,
-        .more-link a {
-            color: var(--secondary);
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-underline-offset: 4px;
-        }
-
-        .pub-links a:hover,
-        .more-link a:hover {
-            color: var(--primary);
-        }
-
-        .more-link {
-            margin-top: 2rem;
-        }
-
-        /* Talks Section */
-        .talk {
-            display: grid;
-            grid-template-columns: 9rem 1fr;
-            gap: 0.25rem 2rem;
-            padding: 1.75rem 0;
-            border-top: 1px solid rgba(26, 58, 46, 0.15);
-        }
-
-        .talk .pub-meta {
-            padding-top: 0.4rem;
-        }
-
-        .talk h3 {
-            font-size: 1.4rem;
-            line-height: 1.4;
-            color: var(--primary);
-        }
-
-        .talk .talk-event {
-            font-size: 1.15rem;
-            color: var(--secondary);
-            font-style: italic;
-        }
-
-        /* Contact Section */
-        .contact-section {
-            background: var(--bg-dark);
-            color: var(--text-light);
-            max-width: none;
-            padding: 5rem 2rem 2.5rem;
-            margin-top: 4rem;
-            text-align: center;
-        }
-
-        .contact-section .section-header {
-            color: var(--text-light);
-        }
-
-        .contact-section .section-header::after {
-            left: 20%;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-        }
-
-        .contact-info {
-            font-size: 1.3rem;
-            margin-top: 2rem;
-        }
-
-        .contact-info a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .contact-info a:hover {
-            color: var(--text-light);
-        }
-
-        .site-footer {
-            margin-top: 4rem;
-            font-size: 1rem;
-            opacity: 0.7;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes bounce {
-            0%, 100% {
-                transform: translateX(-50%) translateY(0);
-            }
-            50% {
-                transform: translateX(-50%) translateY(10px);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            section {
-                padding: 4rem 1.5rem;
+            .hero-content {
+                padding-top: 2.5rem;
+                grid-template-columns: 1fr;
+                gap: 2rem;
             }
 
-            .publication-card {
-                padding: 2rem;
+            .profile-image {
+                width: 62%;
             }
 
-            .talk {
+            .hero h1 {
+                font-size: clamp(2.8rem, 16.5vw, 7rem);
+            }
+
+            .split,
+            .entry {
                 grid-template-columns: 1fr;
             }
 
-            .hero {
-                min-height: 90vh;
+            .prose p:first-child {
+                font-size: 1.45rem;
             }
 
-            nav ul li {
-                text-align: center;
+            .entry .when small {
+                display: inline;
+                font-size: inherit;
+                font-weight: inherit;
             }
         }
+
         @media (prefers-reduced-motion: reduce) {
             html {
                 scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                animation: none !important;
-                transition: none !important;
             }
         }
     </style>
@@ -521,7 +334,8 @@
 <body>
     <!-- Navigation -->
     <nav>
-        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <a href="#top">Aswin Gopakumar</a>
+        <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
         <ul id="nav-menu">
             <li><a href="#about">About</a></li>
             <li><a href="#research">Research</a></li>
@@ -536,7 +350,7 @@
         // Mobile menu toggle
         const menuToggle = document.querySelector('.menu-toggle');
         const navMenu = document.getElementById('nav-menu');
-        
+
         function setMenu(open) {
             navMenu.classList.toggle('active', open);
             menuToggle.textContent = open ? '✕' : '☰';
@@ -562,41 +376,45 @@
     </script>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <header id="top" class="hero">
         <div class="hero-content">
-            <img src="images/profile.jpg" alt="Aswin Gopakumar" class="profile-image" width="600" height="600">
-            <h1>Aswin Gopakumar</h1>
-            <p class="subtitle">Mathematical Modelling & Analysis · Eco&#8209;evolutionary Mechanisms · Adaptive Dynamics</p>
-            <p class="description">
-                Disentangling complex relationships in natural ecosystems through mathematical modelling.
-            </p>
+            <div>
+                <h1>Aswin Gopakumar</h1>
+                <p class="subtitle">Disentangling complex relationships in natural ecosystems through mathematical modelling.</p>
+            </div>
+            <img src="images/portrait.jpg" alt="Aswin Gopakumar" class="profile-image" width="900" height="1115">
         </div>
-        <div class="scroll-indicator" aria-hidden="true"></div>
-    </section>
+        <figure class="branching">
+            <img src="images/branching.webp" alt="A band of points that starts as one line and splits into several branches from left to right" width="1600" height="910">
+            <figcaption>Evolutionary branching in a simple simulation: over time, one population splits into several distinct types.</figcaption>
+        </figure>
+    </header>
 
-    <!-- About Me Section -->
-    <section id="about">
-        <h2 class="section-header">About Me</h2>
-        <div class="about-content">
+    <main>
+        <!-- About Me Section -->
+        <section id="about" class="band split">
+            <h2 class="section-header">About Me</h2>
+            <div class="prose">
             <p>
-                Hi, I'm Aswin, a doctoral student at the Department of Mathematics and Mathematical Statistics and Icelab at Umeå University. My work sits at the intersection of mathematics and evolutionary ecology. If you're curious about the details, you can read more below.
+                Hi, I'm Aswin. I have a PhD in Computational Science and Engineering, with a focus on mathematics, from Umeå University. My work sits at the intersection of mathematics and evolutionary ecology. If you're curious about the details, you can read more below.
             </p>
             <p>
                 I hail from a small town in Kerala, a beautiful state in the Western Ghats of India. I had an interest in mathematics from a very young age and would routinely venture into the realm of unknown concepts out of curiosity.
             </p>
             <p>
-                This curiosity led me to pursue an integrated Bachelor's and Master's degree in Mathematics, with a minor in Chemistry, from the Indian Institute of Science Education and Research (IISER), Thiruvananthapuram. At IISER, I got to experience what it means to be a researcher and decided to apply for doctoral studies both within and outside India. My background in mathematics, combined with a newfound interest in ecology, led me to pursue a PhD in computational science and engineering, focused on mathematical modelling in evolutionary ecology, at Umeå University. I'm currently in my fifth year, expecting to finish around December 2026.
+                This curiosity led me to pursue an integrated Bachelor's and Master's degree in Mathematics, with a minor in Chemistry, from the Indian Institute of Science Education and Research (IISER), Thiruvananthapuram. At IISER, I got to experience what it means to be a researcher and decided to apply for doctoral studies both within and outside India. My background in mathematics, combined with a newfound interest in ecology, led me to pursue a PhD focused on mathematical modelling in evolutionary ecology, at the Department of Mathematics and Mathematical Statistics and Icelab at Umeå University. I defended my thesis, “Biodiversity-ecosystem functioning relationships in evolved metacommunities”, in December 2026.
             </p>
             <p>
                 Outside of research, I split my time between solitary pursuits and social ones. On my own, I enjoy reading, photography, hiking, and the occasional solo gym session as there's something meditative about all four. But I'm equally happy in company: cooking for friends, hosting calm get-togethers, game nights, playing sports, or working out with a small group of 1–3 people. Photography is one of those activities I enjoy either way; sometimes I'm out alone chasing light, other times I'm photographing people. If I had to pick, I'd say cooking is where solo and social life meet best for me: I enjoy it just as much by myself as I do with others.
             </p>
-        </div>
-    </section>
-    
-    <!-- About My Research Section -->
-    <section id="research">
-        <h2 class="section-header">About My Research</h2>
-        <div class="about-content">
+            </div>
+        </section>
+
+        <!-- About My Research Section -->
+        <section id="research" class="band split amber">
+            <h2 class="section-header">About My Research</h2>
+            <div class="prose">
+                <p>Mathematical Modelling &amp; Analysis · Eco&#8209;evolutionary Mechanisms · Adaptive Dynamics</p>
             <p>
                 My research looks at how ecological and evolutionary processes shape the link between biodiversity and ecosystem functions, using mathematical models and analysis.
                 I work where dynamical systems theory, ecology, and evolutionary biology meet, building mathematical tools to find out how environmental and other outside factors influence ecosystems.
@@ -608,67 +426,100 @@
             <p>
                 My goal is to create solid mathematical foundations for understanding things like adaptive diversification, evolutionary branching, and how complex ecological patterns can come from simple evolutionary rules.
             </p>
-        </div>
-    </section>
-
-    <!-- Publications Section -->
-    <section id="publications">
-        <h2 class="section-header">Publications</h2>
-        
-        <div class="publications-grid">
-            <!-- Publication 1 -->
-            <article class="publication-card">
-                <h3 class="pub-title">Simultaneous action of finitely many interval maps: some dynamical and statistical properties</h3>
-                <p class="pub-authors">Aswin Gopakumar, Kirthana Rajasekar, Shrihari Sridharan</p>
-                <p class="pub-venue">Real Analysis Exchange</p>
-                <p class="pub-meta">2024 · Vol. 49(1) · Pages 13–66</p>
-                <p class="pub-links">
-                    <a href="https://doi.org/10.14321/realanalexch.49.1.1644840576">Journal article</a>
-                    <a href="https://arxiv.org/abs/2005.11154">Free preprint on arXiv</a>
-                </p>
-            </article>
-
-            <!-- Publication 2 -->
-            <article class="publication-card">
-                <h3 class="pub-title">Encapsulation of He clusters into carbon nanotubes: A modeling strategy based on continuum approximation and particle swarm optimization</h3>
-                <p class="pub-authors">Owais Cheriyacheruvakkara, Aswin Gopakumar, Swathi Rotti Srinivasamurthy</p>
-                <p class="pub-venue">Journal of the Indian Chemical Society</p>
-                <p class="pub-meta">2019 · Vol. 96(7) · Pages 1019–1028</p>
-                <p class="pub-links">
-                    <a href="https://zenodo.org/records/5644856">Open record on Zenodo</a>
-                </p>
-            </article>
-        </div>
-    </section>
-
-    <!-- Talks Section -->
-    <section id="talks">
-        <h2 class="section-header">Talks &amp; Presentations</h2>
-        <article class="talk">
-            <p class="pub-meta">January 2026</p>
-            <div>
-                <h3>Impact of habitat heterogeneity on biodiversity and ecosystem functioning in evolved communities of spatially structured resource competitors</h3>
-                <p class="talk-event">The Arctic Meeting for Adaptive Mechanisms in Biological Systems, Abisko, Sweden</p>
             </div>
-        </article>
-        <article class="talk">
-            <p class="pub-meta">May 2025</p>
-            <div>
-                <h3>Biodiversity and ecosystem functioning relationships in evolved communities of spatially structured resource competitors</h3>
-                <p class="talk-event">Young Modellers in Ecology (YoMos), Ilmenau, Germany</p>
+        </section>
+
+        <!-- Publications Section: copy one <article> block to add a publication -->
+        <section id="publications" class="band">
+            <h2 class="section-header">Publications</h2>
+            <div class="entries">
+                <article class="entry">
+                    <p class="when">2026</p>
+                    <div>
+                        <h3>Biodiversity-ecosystem functioning relationships in evolved metacommunities</h3>
+                        <p>Aswin Gopakumar</p>
+                        <p>PhD thesis in Computational Science and Engineering, Umeå University</p>
+                        <p class="links">
+                            <a href="https://umu.diva-portal.org/smash/record.jsf?pid=diva2:2121074&amp;language=en">Read in DiVA</a>
+                        </p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <p class="when">2026</p>
+                    <div>
+                        <h3>Contrasting relationships between evolved consumer diversity and productivity for essential vs. substitutable resources</h3>
+                        <p>Aswin Gopakumar, Sebastian Diehl, Åke Brännström</p>
+                        <p>Preprint on bioRxiv, not yet peer reviewed</p>
+                        <p class="links">
+                            <a href="https://doi.org/10.64898/2026.10.08.757349">Read on bioRxiv</a>
+                        </p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <p class="when">2024</p>
+                    <div>
+                        <h3>Simultaneous action of finitely many interval maps: some dynamical and statistical properties</h3>
+                        <p>Aswin Gopakumar, Kirthana Rajasekar, Shrihari Sridharan</p>
+                        <p><i>Real Analysis Exchange</i>, vol. 49(1), pages 13–66</p>
+                        <p class="links">
+                            <a href="https://doi.org/10.14321/realanalexch.49.1.1644840576">Journal article</a>
+                            <a href="https://arxiv.org/abs/2005.11154">Free preprint on arXiv</a>
+                        </p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <p class="when">2019</p>
+                    <div>
+                        <h3>Encapsulation of He clusters into carbon nanotubes: A modeling strategy based on continuum approximation and particle swarm optimization</h3>
+                        <p>Owais Cheriyacheruvakkara, Aswin Gopakumar, Swathi Rotti Srinivasamurthy</p>
+                        <p><i>Journal of the Indian Chemical Society</i>, vol. 96(7), pages 1019–1028</p>
+                        <p class="links">
+                            <a href="https://zenodo.org/records/5644856">Open record on Zenodo</a>
+                        </p>
+                    </div>
+                </article>
             </div>
-        </article>
-        <p class="more-link"><a href="gallery.html">See photos from these meetings</a></p>
-    </section>
+            <p class="links">
+                <a href="https://scholar.google.com/citations?user=WAGvfLEAAAAJ&amp;hl=en">All publications on Google Scholar</a>
+            </p>
+        </section>
+
+        <!-- Talks Section: copy one <article> block to add a talk -->
+        <section id="talks" class="band dark">
+            <h2 class="section-header">Talks &amp; Presentations</h2>
+            <div class="entries">
+                <article class="entry">
+                    <p class="when"><small>January </small>2026</p>
+                    <div>
+                        <h3>Impact of habitat heterogeneity on biodiversity and ecosystem functioning in evolved communities of spatially structured resource competitors</h3>
+                        <p>The Arctic Meeting for Adaptive Mechanisms in Biological Systems, Abisko, Sweden</p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <p class="when"><small>May </small>2025</p>
+                    <div>
+                        <h3>Biodiversity and ecosystem functioning relationships in evolved communities of spatially structured resource competitors</h3>
+                        <p>Young Modellers in Ecology (YoMos), Ilmenau, Germany</p>
+                    </div>
+                </article>
+            </div>
+            <p class="links">
+                <a href="gallery.html">See photos from these meetings</a>
+            </p>
+        </section>
+    </main>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact-section">
+    <footer id="contact" class="band amber">
         <h2 class="section-header">Get in Touch</h2>
         <div class="contact-info">
-            <p><a href="mailto:aswin.gopakumar@umu.se">aswin.gopakumar@umu.se</a></p>
+            <a class="email" href="mailto:aswin.gopakumar@umu.se">aswin.gopakumar@umu.se</a>
             <p>Icelab, Naturvetarhuset, Umeå University, Sweden</p>
+            <p class="links">
+                <a href="https://orcid.org/0009-0002-7985-4596">ORCID</a>
+                <a href="https://scholar.google.com/citations?user=WAGvfLEAAAAJ&amp;hl=en">Google Scholar</a>
+            </p>
         </div>
-        <p class="site-footer">Aswin Gopakumar</p>
-    </section>
+    </footer>
 </body>
 </html>
